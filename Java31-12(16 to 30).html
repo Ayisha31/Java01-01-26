@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Projects 16-30</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        div { border: 1px solid #ccc; padding: 15px; margin: 10px 0; }
+        button, input { margin: 5px; padding: 8px; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body style="background-color: rgb(219, 150, 203);">
+
+<h2>Projects 16-30</h2>
+
+<!-- Project 16 -->
+<div>
+    <h3>16. Confirm Before Submit</h3>
+    <form onsubmit="return confirm('Sure to submit?')">
+        <input placeholder="Type something">
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<!-- Project 17 -->
+<div>
+    <h3>17. Linked Inputs</h3>
+    <input id="inputA" placeholder="Type here" oninput="document.getElementById('inputB').value=this.value">
+    <input id="inputB" placeholder="Mirrors above">
+</div>
+
+<!-- Project 18 -->
+<div>
+    <h3>18. Clear Paragraph</h3>
+    <p id="para">Click button to clear this text.</p>
+    <button onclick="document.getElementById('para').innerHTML=''">Clear</button>
+</div>
+
+<!-- Project 19 -->
+<div>
+    <h3>19. Even or Odd</h3>
+    <input id="num" type="number" placeholder="Enter number">
+    <button onclick="
+        let n=document.getElementById('num').value;
+        let r=n%2==0?'Even':'Odd';
+        alert(n+' is '+r);
+    ">Check</button>
+</div>
+
+<!-- Project 20 -->
+<div>
+    <h3>20. Background Select</h3>
+    <select onchange="document.body.style.backgroundColor=this.value">
+        <option value="">Choose color</option>
+        <option value="lightblue">Blue</option>
+        <option value="lightgreen">Green</option>
+        <option value="lightpink">Pink</option>
+        <option value="lightyellow">Yellow</option>
+    </select>
+</div>
+
+<!-- Project 21 -->
+<div>
+    <h3>21. String Length</h3>
+    <input placeholder="Type text" oninput="
+        let len=this.value.length;
+        document.getElementById('len').innerHTML='Length: '+len;
+    ">
+    <p id="len">Length: 0</p>
+</div>
+
+<!-- Project 22 -->
+<div>
+    <h3>22. Disabled Submit Button</h3>
+    <form>
+        <input placeholder="Name">
+        <button type="submit" disabled>Submit (disabled)</button>
+    </form>
+</div>
+
+<!-- Project 23 -->
+<div>
+    <h3>23. Add Multiple Classes</h3>
+    <p id="text">Click to add classes</p>
+    <button onclick="
+        let t=document.getElementById('text');
+        t.classList.add('error','success');
+        t.style.fontWeight='bold';
+        t.style.fontSize='20px';
+    ">Add Classes</button>
+</div>
+
+<!-- Project 24 -->
+<div>
+    <h3>24. Simple Footer</h3>
+    <footer style="background:#333;color:white;padding:10px;text-align:center;">
+        © 2024 My Website | Contact: email@example.com
+    </footer>
+</div>
+
+<!-- Project 25 -->
+<div>
+    <h3>25. Page Load Message</h3>
+    <p id="loadMsg">Loading...</p>
+    <script>
+        document.getElementById('loadMsg').innerHTML='Page loaded!';
+    </script>
+</div>
+
+<!-- Project 26 -->
+<div>
+    <h3>26. Numbers Only Input</h3>
+    <input placeholder="Numbers only" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+</div>
+
+<!-- Project 27 -->
+<div>
+    <h3>27. Click to Remove List Items</h3>
+    <ul>
+        <li onclick="this.remove()">Item 1 (click to remove)</li>
+        <li onclick="this.remove()">Item 2 (click to remove)</li>
+        <li onclick="this.remove()">Item 3 (click to remove)</li>
+    </ul>
+</div>
+
+<!-- Project 28 -->
+<div>
+    <h3>28. Password Length Check</h3>
+    <input type="password" placeholder="Password (min 8)" oninput="
+        let p=this.value;
+        let msg=p.length<8?'Too short!':'Good!';
+        document.getElementById('passMsg').innerHTML=msg;
+        document.getElementById('passMsg').className=p.length<8?'error':'success';
+    ">
+    <p id="passMsg"></p>
+</div>
+
+<!-- Project 29 -->
+<div>
+    <h3>29. CSS Grid Layout</h3>
+    <div style="
+        display:grid;
+        grid-template-columns:1fr 1fr 1fr;
+        gap:10px;
+    ">
+        <div style="background:#4a90e2;padding:20px;color:white;">Box 1</div>
+        <div style="background:#e74c3c;padding:20px;color:white;">Box 2</div>
+        <div style="background:#2ecc71;padding:20px;color:white;">Box 3</div>
+    </div>
+</div>
+
+<!-- Project 30 -->
+<div>
+    <h3>30. Style Multiple Elements</h3>
+    <p id="el1">Element 1</p>
+    <p id="el2">Element 2</p>
+    <p id="el3">Element 3</p>
+    <button onclick="
+        document.getElementById('el1').style.color='red';
+        document.getElementById('el2').style.color='blue';
+        document.getElementById('el3').style.color='green';
+    ">Style All</button>
+</div>
+
+</body>
+</html>

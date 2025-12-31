@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Projects 31-50</title>
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        div { border: 1px solid #ccc; padding: 15px; margin: 10px 0; }
+        button, input, textarea, select { margin: 5px; padding: 8px; }
+        .active { background: blue; color: white; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body style="background-color: darksalmon;">
+
+<h2>Projects 31-50</h2>
+
+<!-- Project 31 -->
+<div>
+    <h3>31. LocalStorage Username</h3>
+    <input id="user" placeholder="Enter username">
+    <button onclick="localStorage.setItem('name',document.getElementById('user').value)">Save</button>
+    <p>Hello <span id="showUser"></span>!</p>
+    <script>
+        document.getElementById('showUser').innerHTML = localStorage.getItem('name') || 'Guest';
+    </script>
+</div>
+
+<!-- Project 32 -->
+<div>
+    <h3>32. Disable Right-Click</h3>
+    <script>document.addEventListener('contextmenu', e => e.preventDefault());</script>
+    <p>Right-click is disabled on this page.</p>
+</div>
+
+<!-- Project 33 -->
+<div>
+    <h3>33. Count Vowels</h3>
+    <input placeholder="Enter text" oninput="
+        let text=this.value.toLowerCase();
+        let vowels=text.match(/[aeiou]/g);
+        document.getElementById('vowelCount').innerHTML='Vowels: '+(vowels?vowels.length:0);
+    ">
+    <p id="vowelCount">Vowels: 0</p>
+</div>
+
+<!-- Project 34 -->
+<div>
+    <h3>34. Simple Modal</h3>
+    <button onclick="document.getElementById('modal').style.display='block'">Open Modal</button>
+    <div id="modal" style="display:none;background:#fff;border:2px solid #000;padding:20px;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);">
+        <p>This is a modal!</p>
+        <button onclick="document.getElementById('modal').style.display='none'">Close</button>
+    </div>
+</div>
+
+<!-- Project 35 -->
+<div>
+    <h3>35. Sort Numbers</h3>
+    <input id="nums" placeholder="Enter numbers like: 5,2,8,1">
+    <button onclick="
+        let arr=document.getElementById('nums').value.split(',').map(Number);
+        document.getElementById('sorted').innerHTML='Sorted: '+arr.sort((a,b)=>a-b);
+    ">Sort</button>
+    <p id="sorted"></p>
+</div>
+
+<!-- Project 36 -->
+<div>
+    <h3>36. Change Image</h3>
+    <select onchange="document.getElementById('myImg').src=this.value">
+        <option value="https://via.placeholder.com/100/4a90e2/fff?text=Blue">Blue</option>
+        <option value="https://via.placeholder.com/100/e74c3c/fff?text=Red">Red</option>
+        <option value="https://via.placeholder.com/100/2ecc71/fff?text=Green">Green</option>
+    </select><br>
+    <img id="myImg" src="https://via.placeholder.com/100/4a90e2/fff?text=Blue" width="100">
+</div>
+
+<!-- Project 37 -->
+<div>
+    <h3>37. Active Menu</h3>
+    <button onclick="setActive(this)">Home</button>
+    <button onclick="setActive(this)">About</button>
+    <button onclick="setActive(this)">Contact</button>
+    <script>
+        function setActive(btn) {
+            document.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+</div>
+
+<!-- Project 38 -->
+<div>
+    <h3>38. Password Match</h3>
+    <input type="password" id="pass1" placeholder="Password">
+    <input type="password" id="pass2" placeholder="Confirm" oninput="
+        let p1=document.getElementById('pass1').value;
+        let p2=document.getElementById('pass2').value;
+        document.getElementById('match').innerHTML=p1===p2?'✓ Match':'✗ Not match';
+        document.getElementById('match').className=p1===p2?'success':'error';
+    ">
+    <p id="match"></p>
+</div>
+
+<!-- Project 39 -->
+<div>
+    <h3>39. Input Length Warning</h3>
+    <input placeholder="Max 10 chars" oninput="
+        if(this.value.length>10){
+            alert('Too long! Max 10 characters');
+            this.value=this.value.slice(0,10);
+        }
+    ">
+</div>
+
+<!-- Project 40 -->
+<div>
+    <h3>40. Scroll to Section</h3>
+    <button onclick="document.getElementById('section').scrollIntoView({behavior:'smooth'})">Go to Section</button>
+    <div style="height:300px;"></div>
+    <div id="section" style="background:yellow;padding:20px;">Target Section</div>
+</div>
+
+<!-- Project 41 -->
+<div>
+    <h3>41. Log Form Data</h3>
+    <form onsubmit="
+        console.log('Name:',document.getElementById('fname').value);
+        console.log('Email:',document.getElementById('femail').value);
+        return false;
+    ">
+        <input id="fname" placeholder="Name">
+        <input id="femail" placeholder="Email">
+        <button type="submit">Submit (check console)</button>
+    </form>
+</div>
+
+<!-- Project 42 -->
+<div>
+    <h3>42. Toggle Text</h3>
+    <button onclick="
+        let btn=this;
+        btn.innerHTML=btn.innerHTML==='ON'?'OFF':'ON';
+    ">ON</button>
+</div>
+
+<!-- Project 43 -->
+<div>
+    <h3>43. FAQ Section</h3>
+    <p><b onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">Q: What is HTML?</b></p>
+    <p style="display:none;">A: HyperText Markup Language</p>
+    <p><b onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">Q: What is CSS?</b></p>
+    <p style="display:none;">A: Cascading Style Sheets</p>
+</div>
+
+<!-- Project 44 -->
+<div>
+    <h3>44. Copy Text Message</h3>
+    <p oncopy="alert('Text copied!')">Try to copy this text.</p>
+</div>
+
+<!-- Project 45 -->
+<div>
+    <h3>45. Convert to Uppercase</h3>
+    <input placeholder="Type text" oninput="this.value=this.value.toUpperCase()">
+</div>
+
+<!-- Project 46 -->
+<div>
+    <h3>46. Word Counter</h3>
+    <textarea oninput="
+        let words=this.value.trim().split(/\s+/).filter(w=>w!=='');
+        document.getElementById('wordCount').innerHTML='Words: '+words.length;
+    "></textarea>
+    <p id="wordCount">Words: 0</p>
+</div>
+
+<!-- Project 47 -->
+<div>
+    <h3>47. Disable All Inputs</h3>
+    <input placeholder="Input 1">
+    <input placeholder="Input 2">
+    <button onclick="
+        document.querySelectorAll('input').forEach(i=>i.disabled=!i.disabled);
+        this.innerHTML=this.innerHTML==='Disable'?'Enable':'Disable';
+    ">Disable</button>
+</div>
+
+<!-- Project 48 -->
+<div>
+    <h3>48. Page Layout</h3>
+    <header style="background:#333;color:white;padding:10px;">Header</header>
+    <section style="background:#f0f0f0;padding:20px;">Main Content</section>
+    <footer style="background:#333;color:white;padding:10px;">Footer</footer>
+</div>
+
+<!-- Project 49 -->
+<div>
+    <h3>49. Success Message</h3>
+    <form onsubmit="
+        document.getElementById('success').innerHTML='Submitted successfully!';
+        return false;
+    ">
+        <input placeholder="Enter data">
+        <button type="submit">Submit</button>
+    </form>
+    <p id="success"></p>
+</div>
+
+<!-- Project 50 -->
+<div>
+    <h3>50. Change Page Title</h3>
+    <input placeholder="New title" id="titleInput">
+    <button onclick="document.title=document.getElementById('titleInput').value">Change Title</button>
+</div>
+
+</body>
+</html>

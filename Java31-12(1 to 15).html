@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 JavaScript Projects</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .project {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #4a90e2;
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        button, input, select {
+            padding: 10px;
+            margin: 10px 5px 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        button {
+            background: #4a90e2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            min-width: 100px;
+        }
+        
+        button:hover {
+            background: #357ae8;
+        }
+        
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            min-height: 30px;
+        }
+        
+        /* Project 8: Styled List */
+        .styled-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .styled-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: #e3f2fd;
+            border-radius: 5px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        /* Project 14: Font Families */
+        .font-demo {
+            margin: 10px 0;
+            padding: 10px;
+            background: #fff3e0;
+        }
+        
+        /* Project 15: Card Layout */
+        .card {
+            width: 250px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 10px 0;
+        }
+        
+        .card-img {
+            height: 150px;
+            background: linear-gradient(45deg, #4a90e2, #8e44ad);
+        }
+        
+        .card-content {
+            padding: 15px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .card-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body style="background-color: rgb(232, 69, 221);">
+    <div class="container">
+        <h1 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">15 JavaScript Projects</h1>
+        
+        <!-- Project 1 -->
+        <div class="project">
+            <h2>1. Click to Change Color</h2>
+            <div id="colorName" style="padding: 15px; cursor: pointer; background: #4a90e2; color: white; border-radius: 5px; display: inline-block;">
+                John Doe
+            </div>
+        </div>
+        
+        <!-- Project 2 -->
+        <div class="project">
+            <h2>2. Button Messages</h2>
+            <button onclick="showMessage('Hello! Welcome to JavaScript!')">Button 1</button>
+            <button onclick="showMessage('You clicked Button 2!')">Button 2</button>
+            <div id="messageResult" class="result"></div>
+        </div>
+        
+        <!-- Project 3 -->
+        <div class="project">
+            <h2>3. Display Input Value</h2>
+            <input type="text" id="userInput" placeholder="Type something...">
+            <button onclick="displayInput()">Show Input</button>
+            <div id="inputResult" class="result"></div>
+        </div>
+        
+        <!-- Project 4 -->
+        <div class="project">
+            <h2>4. Hover Color Change</h2>
+            <div id="hoverDiv" style="width: 200px; height: 100px; background: #ddd; display: flex; align-items: center; justify-content: center; border-radius: 5px;">
+                Hover over me!
+            </div>
+        </div>
+        
+        <!-- Project 5 -->
+        <div class="project">
+            <h2>5. Form with Reset</h2>
+            <form id="myForm">
+                <input type="text" placeholder="Name" name="name"><br>
+                <input type="email" placeholder="Email" name="email"><br>
+                <button type="button" onclick="submitForm()">Submit</button>
+                <button type="button" onclick="resetForm()">Reset Form</button>
+            </form>
+            <div id="formResult" class="result"></div>
+        </div>
+        
+        <!-- Project 6 -->
+        <div class="project">
+            <h2>6. Show/Hide Image</h2>
+            <button onclick="showImage()">Show Image</button>
+            <button onclick="hideImage()">Hide Image</button><br><br>
+            <img id="toggleImage" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDIwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMTUwIiBmaWxsPSIjNGExMGUyIi8+Cjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIj5TYW1wbGUgSW1hZ2U8L3RleHQ+Cjwvc3ZnPg==" alt="Sample Image" style="width: 200px; display: none; border-radius: 5px;">
+        </div>
+        
+        <!-- Project 7 -->
+        <div class="project">
+            <h2>7. Make Text Bold</h2>
+            <p id="boldText">This text will become bold when you click the button.</p>
+            <button onclick="makeBold()">Make Bold</button>
+        </div>
+        
+        <!-- Project 8 -->
+        <div class="project">
+            <h2>8. Styled List</h2>
+            <ul class="styled-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>React</li>
+                <li>Node.js</li>
+            </ul>
+        </div>
+        
+        <!-- Project 9 -->
+        <div class="project">
+            <h2>9. Character Counter</h2>
+            <textarea id="textArea" placeholder="Type here..." rows="4" style="width: 100%;"></textarea>
+            <p>Character count: <span id="charCount">0</span></p>
+        </div>
+        
+        <!-- Project 10 -->
+        <div class="project">
+            <h2>10. Toggle Text Visibility</h2>
+            <button onclick="toggleVisibility()">Toggle Text</button>
+            <p id="toggleParagraph">This text can be shown or hidden.</p>
+        </div>
+        
+        <!-- Project 11 -->
+        <div class="project">
+            <h2>11. Input Border on Focus</h2>
+            <input type="text" id="focusInput" placeholder="Click here to see border change">
+        </div>
+        
+        <!-- Project 12 -->
+        <div class="project">
+            <h2>12. Today's Day</h2>
+            <button onclick="showDay()">What day is today?</button>
+            <div id="dayResult" class="result"></div>
+        </div>
+        
+        <!-- Project 13 -->
+        <div class="project">
+            <h2>13. Enable Button with Checkbox</h2>
+            <input type="checkbox" id="agreeCheckbox"> I agree to the terms
+            <button id="submitBtn" disabled>Submit</button>
+        </div>
+        
+        <!-- Project 14 -->
+        <div class="project">
+            <h2>14. Change Font Family</h2>
+            <p id="fontText" class="font-demo">This text will change font family.</p>
+            <select onchange="changeFont(this.value)">
+                <option value="Arial">Arial</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Verdana">Verdana</option>
+            </select>
+        </div>
+        
+        <!-- Project 15 -->
+        <div class="project">
+            <h2>15. Card Layout</h2>
+            <div class="card">
+                <div class="card-img"></div>
+                <div class="card-content">
+                    <h3 class="card-title">JavaScript Card</h3>
+                    <p class="card-text">This is a simple card layout created with HTML and CSS. Cards are great for displaying content in a structured way.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project 1: Change color on click
+        document.getElementById('colorName').onclick = function() {
+            const colors = ['#4a90e2', '#e74c3c', '#2ecc71', '#f39c12', '#9b59b6'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            this.style.backgroundColor = randomColor;
+        };
+        
+        // Project 2: Show different messages
+        function showMessage(msg) {
+            document.getElementById('messageResult').innerHTML = `<strong>Message:</strong> ${msg}`;
+        }
+        
+        // Project 3: Display input value
+        function displayInput() {
+            const input = document.getElementById('userInput').value;
+            document.getElementById('inputResult').innerHTML = 
+                input ? `You typed: <strong>${input}</strong>` : "Please type something first!";
+        }
+        
+        // Project 4: Change background on hover
+        const hoverDiv = document.getElementById('hoverDiv');
+        hoverDiv.onmouseenter = function() {
+            this.style.backgroundColor = '#2ecc71';
+            this.style.color = 'white';
+        };
+        hoverDiv.onmouseleave = function() {
+            this.style.backgroundColor = '#ddd';
+            this.style.color = 'black';
+        };
+        
+        // Project 5: Form reset
+        function submitForm() {
+            const form = document.forms['myForm'];
+            const name = form.name.value;
+            const email = form.email.value;
+            
+            if(name && email) {
+                document.getElementById('formResult').innerHTML = 
+                    `Submitted! Name: ${name}, Email: ${email}`;
+            } else {
+                document.getElementById('formResult').innerHTML = 
+                    'Please fill in both fields!';
+            }
+        }
+        
+        function resetForm() {
+            document.forms['myForm'].reset();
+            document.getElementById('formResult').innerHTML = 'Form has been reset!';
+        }
+        
+        // Project 6: Show/Hide image
+        const image = document.getElementById('toggleImage');
+        
+        function showImage() {
+            image.style.display = 'block';
+        }
+        
+        function hideImage() {
+            image.style.display = 'none';
+        }
+        
+        // Project 7: Make text bold
+        function makeBold() {
+            const text = document.getElementById('boldText');
+            text.style.fontWeight = text.style.fontWeight === 'bold' ? 'normal' : 'bold';
+        }
+        
+        // Project 9: Character counter
+        document.getElementById('textArea').oninput = function() {
+            document.getElementById('charCount').textContent = this.value.length;
+        };
+        
+        // Project 10: Toggle text visibility
+        function toggleVisibility() {
+            const para = document.getElementById('toggleParagraph');
+            para.style.display = para.style.display === 'none' ? 'block' : 'none';
+        }
+        
+        // Project 11: Input border on focus
+        const focusInput = document.getElementById('focusInput');
+        focusInput.onfocus = function() {
+            this.style.borderColor = '#4a90e2';
+            this.style.borderWidth = '2px';
+        };
+        focusInput.onblur = function() {
+            this.style.borderColor = '#ddd';
+            this.style.borderWidth = '1px';
+        };
+        
+        // Project 12: Show today's day
+        function showDay() {
+            const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+            const today = new Date().getDay();
+            document.getElementById('dayResult').innerHTML = `Today is <strong>${days[today]}</strong>`;
+        }
+        
+        // Project 13: Enable button with checkbox
+        document.getElementById('agreeCheckbox').onchange = function() {
+            document.getElementById('submitBtn').disabled = !this.checked;
+        };
+        
+        // Project 14: Change font family
+        function changeFont(font) {
+            document.getElementById('fontText').style.fontFamily = font;
+        }
+    </script>
+</body>
+</html>
